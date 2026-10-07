@@ -63,3 +63,13 @@ function djn_job_list_title() {
 	}
 	return 'Jobs in Uganda';
 }
+
+// JobBoardWP builds category and type addresses from the slug of its "Jobs page". That page is no
+// longer used (the archive is), so the addresses are pinned here and can never drift.
+add_filter( 'register_taxonomy_args', function ( $args, $taxonomy ) {
+	$slugs = [ 'jb-job-category' => 'jobs/job-category', 'jb-job-type' => 'jobs/job-type' ];
+	if ( isset( $slugs[ $taxonomy ] ) ) {
+		$args['rewrite'] = array_merge( (array) ( $args['rewrite'] ?? [] ), [ 'slug' => $slugs[ $taxonomy ], 'with_front' => false ] );
+	}
+	return $args;
+}, 20, 2 );
