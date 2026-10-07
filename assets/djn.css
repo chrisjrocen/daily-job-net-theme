@@ -132,3 +132,24 @@
 .djn-banner__text strong { font-size: 15px; }
 .djn-banner__cta { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; background: #fcb900; color: #1a1a1a; font-weight: 700; }
 @media (min-width: 700px) { .djn-banner { grid-template-columns: 56px minmax(0, 1fr) auto; } .djn-banner__cta { grid-column: auto; padding: 0 20px; } }
+
+/* ---------- Job alerts signup box ---------- */
+.djn-signup { padding: 20px; background: var(--djn-surface); border: 1px solid var(--djn-border); border-radius: var(--djn-radius); }
+.djn-signup h2 { margin: 0 0 4px; font-size: 20px; }
+.djn-signup > p { margin: 0 0 12px; color: var(--djn-muted); }
+.djn-signup__form { display: grid; gap: 8px; }
+.djn-signup__form input[type="email"] { min-height: 48px; padding-inline: 16px; border: 1px solid #8a94a3; border-radius: var(--djn-radius); font-size: 16px; background: #fff; }
+@media (min-width: 600px) { .djn-signup__form { grid-template-columns: minmax(0, 1fr) auto; } }
+.djn-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.djn-signup__status { min-height: 1.6em; margin: 8px 0 0 !important; color: var(--djn-text) !important; font-weight: 600; }
+.djn-signup__status:empty { display: none; }
+.djn-signup__prefs fieldset { border: 0; padding: 0; margin: 12px 0; }
+.djn-signup__prefs legend { font-weight: 600; margin-bottom: 6px; }
+.djn-signup__cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 12px; }
+.djn-signup__prefs label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.djn-signup__prefs input { width: 20px; height: 20px; flex: none; }
+.djn-signup__hint { margin: 4px 0 0; color: var(--djn-muted); font-size: 14px; }
+.djn-signup__or { margin: 12px 0 0 !important; }
+.djn-btn--wa { width: 100%; background: #0b7a43; border-color: #0b7a43; color: #fff; }
+.djn-btn--wa:hover { background: #075e33; border-color: #075e33; color: #fff; }
+@media (min-width: 600px) { .djn-btn--wa { width: auto; } }
