@@ -75,3 +75,12 @@ function djn_open_jobs_query_args( $args = [] ) {
 		'orderby'     => [ 'djn_featured_flag' => 'DESC', 'date' => 'DESC' ],
 	] );
 }
+
+// WordPress gives closed jobs a "?post_type=jb-job&p=123" link because "jb-expired" is not a
+// built-in published status. They are served at /job/<slug>/, so links and canonicals say so.
+add_filter( 'post_type_link', function ( $link, $post ) {
+	if ( 'jb-job' === $post->post_type && 'jb-expired' === $post->post_status && $post->post_name && false !== strpos( $link, '?' ) ) {
+		return home_url( user_trailingslashit( 'job/' . $post->post_name ) );
+	}
+	return $link;
+}, 10, 2 );
