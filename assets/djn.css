@@ -153,3 +153,35 @@
 .djn-btn--wa { width: 100%; background: #0b7a43; border-color: #0b7a43; color: #fff; }
 .djn-btn--wa:hover { background: #075e33; border-color: #075e33; color: #fff; }
 @media (min-width: 600px) { .djn-btn--wa { width: auto; } }
+
+/* ---------- Home ---------- */
+.djn-home { max-width: 792px; margin-inline: auto; padding: 24px 16px 48px; }
+.djn-home > * + * { margin-block-start: 16px; }
+.djn-home h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+@media (min-width: 1000px) { .djn-home h1 { font-size: 38px; } }
+.djn-open-count { margin: 0; color: var(--djn-muted); }
+.djn-open-count strong { color: var(--djn-text); }
+.djn-catgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.djn-catgrid li { margin: 0; }
+.djn-catgrid a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 16px; background: var(--djn-surface); border: 1px solid var(--djn-border); border-radius: var(--djn-radius); color: var(--djn-text); font-weight: 600; text-decoration: none; }
+.djn-catgrid a:hover { border-color: var(--djn-brand); color: var(--djn-brand); }
+.djn-catgrid__count { flex: none; color: var(--djn-muted); font-size: 13px; font-weight: 400; }
+.djn-advice { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.djn-advice li { margin: 0; }
+.djn-advice a { display: grid; gap: 2px; padding: 14px 16px; background: var(--djn-surface); border: 1px solid var(--djn-border); border-radius: var(--djn-radius); text-decoration: none; }
+.djn-advice__title { color: var(--djn-text); font-weight: 600; }
+.djn-advice a:hover .djn-advice__title { color: var(--djn-brand); text-decoration: underline; }
+.djn-advice__date { color: var(--djn-muted); font-size: 13px; }
+.djn-center { text-align: center; }
+
+/* ---------- Employer pages ---------- */
+.djn-plans { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.djn-plan { padding: 20px; background: var(--djn-surface); border: 1px solid var(--djn-border); border-radius: var(--djn-radius); }
+.djn-plan--featured { border: 2px solid var(--djn-accent); }
+.djn-plan h2 { margin: 0 0 4px; font-size: 20px; }
+.djn-plan__price { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
+.djn-placeholder { background: #fff3cd; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+
+/* Footer links readable on the dark footer */
+.ct-footer a { color: #fff; text-decoration: underline; }
+.ct-footer .ct-footer-copyright a:hover { color: #cfe0ff; }
