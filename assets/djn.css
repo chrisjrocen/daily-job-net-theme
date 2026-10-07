@@ -1,0 +1,67 @@
+/* Daily Job Net components. Colours come from the Blocksy palette (Customizer → General → Colors). */
+:root {
+	--djn-brand: var(--theme-palette-color-1, #2872fa);
+	--djn-accent: var(--theme-palette-color-2, #1559ed);
+	--djn-text: var(--theme-palette-color-4, #192a3d);
+	--djn-muted: #5b6676;
+	--djn-border: #e2e6ec;
+	--djn-surface: #fff;
+	--djn-page: #f6f7f9;
+	--djn-radius: 12px;
+	--djn-danger: #b42318;
+}
+
+/* ---------- Job list page ---------- */
+.djn-list { padding-block: 24px 48px; }
+.djn-list > * + * { margin-block-start: 16px; }
+.djn-list-heading { font-size: 26px; line-height: 1.25; margin: 8px 0 0; }
+.djn-list-intro { color: var(--djn-muted); max-width: 68ch; }
+@media (min-width: 1000px) { .djn-list-heading { font-size: 34px; } }
+
+/* Category chips: links, one scrolling row on phones */
+.djn-catchips ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 4px 0 8px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.djn-catchips li { flex: none; scroll-snap-align: start; margin: 0; }
+.djn-catchips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--djn-border); border-radius: 999px; background: var(--djn-surface); color: var(--djn-text); font-size: 15px; text-decoration: none; white-space: nowrap; }
+.djn-catchips a:hover { border-color: var(--djn-brand); color: var(--djn-brand); }
+.djn-catchips a[aria-current="page"] { background: var(--djn-brand); border-color: var(--djn-brand); color: #fff; font-weight: 600; }
+.djn-catchips a:focus-visible { outline: 2px solid var(--djn-brand); outline-offset: 2px; }
+@media (min-width: 1000px) { .djn-catchips--wrap ul, .djn-home .djn-catchips ul { flex-wrap: wrap; overflow: visible; } }
+
+/* Job search */
+.djn-job-search .wp-block-search__inside-wrapper { gap: 8px; }
+.djn-job-search .wp-block-search__input { min-height: 48px; border: 1px solid var(--djn-border); border-radius: var(--djn-radius); padding-inline: 16px; background: var(--djn-surface); font-size: 16px; }
+.djn-job-search .wp-block-search__button { min-height: 48px; margin: 0; border-radius: var(--djn-radius); padding-inline: 20px; }
+
+/* ---------- Job card ---------- */
+.djn-job-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.djn-job-list > li { margin: 0; }
+.djn-card { background: var(--djn-surface); border: 1px solid var(--djn-border); border-radius: var(--djn-radius); }
+.djn-card.is-featured { border-color: var(--djn-accent); box-shadow: inset 3px 0 0 var(--djn-accent); }
+.djn-card__link { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 16px; min-height: 44px; color: inherit; text-decoration: none; border-radius: var(--djn-radius); }
+.djn-card__link:hover .djn-card__title { color: var(--djn-brand); text-decoration: underline; }
+.djn-card__link:focus-visible { outline: 2px solid var(--djn-brand); outline-offset: 2px; }
+.djn-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--djn-border); }
+.djn-card__body { display: grid; gap: 4px; min-width: 0; }
+.djn-card__title { color: var(--djn-text); font-size: 17px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.djn-card__company { color: var(--djn-muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.djn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.djn-chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: #f1f3f6; color: #3d4756; font-size: 13px; line-height: 1.5; }
+.djn-chip--deadline { background: #fff4e5; color: #7a4a00; }
+.djn-card__badges { display: grid; gap: 6px; justify-items: end; }
+.djn-badge { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.6; letter-spacing: .02em; text-transform: uppercase; }
+.djn-badge--featured { background: var(--djn-accent); color: #fff; }
+.djn-badge--new { background: #e6f6ec; color: #0b6b2e; }
+
+/* Pagination */
+.djn-list .wp-block-query-pagination { margin-top: 24px; gap: 6px; }
+.djn-list .wp-block-query-pagination a, .djn-list .wp-block-query-pagination .current { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--djn-border); border-radius: 10px; background: var(--djn-surface); text-decoration: none; }
+.djn-list .wp-block-query-pagination .current { background: var(--djn-brand); border-color: var(--djn-brand); color: #fff; font-weight: 600; }
+
+/* Empty state */
+.djn-empty { background: var(--djn-surface); border: 1px dashed var(--djn-border); border-radius: var(--djn-radius); padding: 24px; text-align: center; }
+.djn-empty h2 { font-size: 20px; margin: 0 0 8px; }
+.djn-empty p { color: var(--djn-muted); margin: 0 0 16px; }
+.djn-empty .djn-catchips ul { flex-wrap: wrap; justify-content: center; overflow: visible; }
+
+.djn-catchips ul { scrollbar-width: none; }
+.djn-catchips ul::-webkit-scrollbar { display: none; }
