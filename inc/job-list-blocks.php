@@ -43,6 +43,47 @@ function djn_render_empty_state() {
 	return $out;
 }
 
+/**
+ * "Recently closed {Category} jobs" under a category's open jobs. Fills thin categories and links to
+ * closed job pages that are still indexable (they keep ranking for "{category} jobs in Uganda").
+ */
+function djn_render_recently_closed( $limit = 8 ) {
+	static $done = false;
+	if ( $done || ! is_tax( 'jb-job-category' ) || is_paged() ) {
+		return '';
+	}
+	$done = true;
+	$term = get_queried_object();
+	$ids  = get_posts( [
+		'post_type' => 'jb-job', 'post_status' => 'jb-expired', 'numberposts' => $limit * 2, 'fields' => 'ids',
+		'orderby'   => 'date', 'order' => 'DESC', 'suppress_filters' => false,
+		'tax_query' => [ [ 'taxonomy' => 'jb-job-category', 'terms' => $term->term_id ] ],
+	] );
+	$ids = array_slice( array_values( array_filter( $ids, function ( $id ) {
+		return ! function_exists( 'djn_job_is_long_closed' ) || ! djn_job_is_long_closed( $id );
+	} ) ), 0, $limit );
+	if ( ! $ids ) {
+		return '';
+	}
+	$out = '<section class="djn-recent-closed"><h2 class="djn-section-title">' . esc_html( 'Recently closed ' . html_entity_decode( $term->name ) . ' jobs' ) . '</h2>'
+		. '<p class="djn-recent-closed__note">These have closed, but show who is hiring in this field. Get alerts so you see the next one first.</p><ul class="djn-job-list">';
+	foreach ( $ids as $id ) {
+		$out .= '<li>' . djn_render_job_card( $id ) . '</li>';
+	}
+	return $out . '</ul></section>';
+}
+
+// Category pages: after the open-jobs list, or after the "nothing open" message.
+add_filter( 'render_block_core/post-template', function ( $html, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'djn-job-list' ) || ! is_main_query() ) {
+		return $html;
+	}
+	return $html . djn_render_recently_closed();
+}, 20, 2 );
+add_filter( 'render_block_djn/empty-state', function ( $html ) {
+	return $html . djn_render_recently_closed();
+} );
+
 add_action( 'init', function () {
 	register_block_type( 'djn/empty-state', [
 		'api_version'     => 3,

@@ -23,7 +23,12 @@ function djn_render_job_card( $post_id ) {
 	if ( $type ) {
 		$chips[] = [ 'type', $type->name ];
 	}
-	$chips[] = [ 'deadline', $deadline ? 'Closes ' . wp_date( 'j M', $deadline ) : 'Open until filled' ];
+	if ( djn_job_is_closed( $post_id ) ) {
+		$chips[] = [ 'closed', $deadline ? 'Closed ' . wp_date( 'j M Y', $deadline ) : 'Closed' ];
+		$is_new  = false;
+	} else {
+		$chips[] = [ 'deadline', $deadline ? 'Closes ' . wp_date( 'j M', $deadline ) : 'Open until filled' ];
+	}
 
 	ob_start();
 	?>

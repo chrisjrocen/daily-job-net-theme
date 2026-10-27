@@ -125,25 +125,62 @@ function djn_render_job_apply() {
 	return $out . '</section>';
 }
 
-function djn_render_similar_jobs() {
-	$id  = get_the_ID(); $cat = djn_job_term( $id, 'jb-job-category' );
-	$ids = get_posts( djn_open_jobs_query_args( [
-		'numberposts' => 4, 'fields' => 'ids', 'post__not_in' => [ $id ], 'suppress_filters' => false,
-		'tax_query'   => $cat ? [ [ 'taxonomy' => 'jb-job-category', 'terms' => $cat->term_id ] ] : [],
+/** Other open jobs from the same employer (matched on the company name), newest first. */
+function djn_employer_open_jobs( $post_id, $limit = 4 ) {
+	$company = djn_job_company( $post_id );
+	if ( ! $company ) {
+		return [];
+	}
+	return get_posts( djn_open_jobs_query_args( [
+		'numberposts' => $limit, 'fields' => 'ids', 'post__not_in' => [ $post_id ], 'suppress_filters' => false,
+		'meta_query'  => [ 'djn_company' => [ 'key' => 'jb-company-name', 'value' => $company ] ],
 	] ) );
-	if ( ! $ids ) {
+}
+
+/**
+ * Similar open jobs: same category first, topped up with the latest open jobs so the block is never
+ * half empty (most categories have only a handful of open jobs). Plus "More jobs at {employer}".
+ */
+function djn_render_similar_jobs() {
+	$id    = get_the_ID(); $cat = djn_job_term( $id, 'jb-job-category' );
+	$want  = 6;
+	$by_co = djn_employer_open_jobs( $id, 4 );
+	$skip  = array_merge( [ $id ], $by_co );
+	$ids   = $cat ? get_posts( djn_open_jobs_query_args( [
+		'numberposts' => $want, 'fields' => 'ids', 'post__not_in' => $skip, 'suppress_filters' => false,
+		'tax_query'   => [ [ 'taxonomy' => 'jb-job-category', 'terms' => $cat->term_id ] ],
+	] ) ) : [];
+	if ( count( $ids ) < $want ) {
+		$ids = array_merge( $ids, get_posts( djn_open_jobs_query_args( [
+			'numberposts' => $want - count( $ids ), 'fields' => 'ids', 'post__not_in' => array_merge( $skip, $ids ), 'suppress_filters' => false,
+		] ) ) );
+	}
+	if ( ! $ids && ! $by_co ) {
 		return '';
 	}
-	$title = djn_job_is_closed( $id ) ? 'Similar jobs still open' : 'Similar open jobs';
-	$out   = '<section class="djn-similar"><h2 class="djn-section-title">' . esc_html( $title ) . '</h2><ul class="djn-job-list">';
-	foreach ( $ids as $job ) {
-		$out .= '<li>' . djn_render_job_card( $job ) . '</li>';
+	$out = '';
+	if ( $by_co ) {
+		$out .= '<section class="djn-similar djn-similar--employer"><h2 class="djn-section-title">' . esc_html( 'More jobs at ' . djn_job_company( $id ) ) . '</h2><ul class="djn-job-list">';
+		foreach ( $by_co as $job ) {
+			$out .= '<li>' . djn_render_job_card( $job ) . '</li>';
+		}
+		$out .= '</ul></section>';
 	}
-	$out .= '</ul>';
-	if ( $cat ) {
-		$out .= '<p><a class="djn-more" href="' . esc_url( get_term_link( $cat ) ) . '">All ' . esc_html( html_entity_decode( $cat->name ) ) . ' jobs →</a></p>';
+	if ( $ids ) {
+		$title = djn_job_is_closed( $id ) ? 'Similar jobs still open' : 'Similar open jobs';
+		$out  .= '<section class="djn-similar"><h2 class="djn-section-title">' . esc_html( $title ) . '</h2><ul class="djn-job-list">';
+		foreach ( $ids as $job ) {
+			$out .= '<li>' . djn_render_job_card( $job ) . '</li>';
+		}
+		$out .= '</ul>';
+		if ( $cat ) {
+			$out .= '<p><a class="djn-more" href="' . esc_url( get_term_link( $cat ) ) . '">All ' . esc_html( html_entity_decode( $cat->name ) ) . ' jobs →</a></p>';
+		} else {
+			$out .= '<p><a class="djn-more" href="' . esc_url( get_post_type_archive_link( 'jb-job' ) ) . '">All jobs in Uganda →</a></p>';
+		}
+		$out .= '</section>';
 	}
-	return $out . '</section>';
+	return $out;
 }
 
 add_action( 'init', function () {

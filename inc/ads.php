@@ -4,8 +4,13 @@
  *
  *   djn-ad-<slot>          the AdSense unit for that slot
  *   djn-ad-<slot>-direct   a direct-sold banner; while it is published it replaces the AdSense unit
+ *   djn-ad-house           the "Advertise on Daily Job Net" house banner (slot "house")
  *
- * Slots: top (direct only), list, job-summary, job-apply, blog-3, blog-end, sidebar.
+ * Slots: top, list, job-summary, job-apply, house, blog-3, blog-end, sidebar.
+ *
+ * "top" (under the key facts / home chips) is the most visible slot. A sold banner
+ * (djn-ad-top-direct) wins; otherwise it shows AdSense from djn-ad-top, or — until that block
+ * exists — the djn-ad-job-summary unit. The house banner lives in its own slot below the apply box.
  */
 function djn_ad_block_content( $slug ) {
 	$found = get_posts( [ 'post_type' => 'ct_content_block', 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1 ] );
@@ -15,8 +20,16 @@ function djn_ad_block_content( $slug ) {
 function djn_render_ad( $slot ) {
 	static $cache = [];
 	if ( ! isset( $cache[ $slot ] ) ) {
-		$direct = djn_ad_block_content( "djn-ad-$slot-direct" );
-		$inner  = $direct ?: djn_ad_block_content( "djn-ad-$slot" );
+		if ( 'house' === $slot ) {
+			$direct = djn_ad_block_content( 'djn-ad-house' ); // house banner: shown as-is, never AdSense
+			$inner  = $direct;
+		} else {
+			$direct = djn_ad_block_content( "djn-ad-$slot-direct" );
+			$inner  = $direct ?: djn_ad_block_content( "djn-ad-$slot" );
+			if ( ! $inner && 'top' === $slot ) {
+				$inner = djn_ad_block_content( 'djn-ad-job-summary' ); // reuse an existing AdSense unit
+			}
+		}
 		if ( ! $direct && 'production' !== wp_get_environment_type() && $inner ) {
 			// Off production the AdSense marker is shown as a labelled box so placement can be checked.
 			$inner = '<div class="djn-ad__placeholder">Ad slot: ' . esc_html( $slot ) . '</div>';
@@ -74,12 +87,19 @@ function djn_insert_ads( $content, $first, $after_paragraph, $second, $before_pa
 	return $content;
 }
 
-// Single job: after the first paragraph. The second job ad sits in the template, just above the apply box.
+// Single job: the "top" slot sits above the text, so the in-text ad goes after the third paragraph
+// (keeps the two units apart). The job-apply ad sits in the template, just above the apply box.
 add_filter( 'djn_job_content', function ( $content ) {
-	if ( substr_count( $content, '</p>' ) < 3 ) {
-		return $content; // very short adverts carry no in-text ad
+	if ( substr_count( $content, '</p>' ) < 5 ) {
+		return $content; // short adverts carry no in-text ad (top + apply ads still show)
 	}
-	return djn_insert_ads( $content, djn_render_ad( 'job-summary' ), 1, '', '' );
+	return djn_insert_ads( $content, djn_render_ad( 'job-summary' ), 3, '', '' );
+} );
+
+// House banner ("Advertise on Daily Job Net") directly after the apply box on job pages.
+// On closed jobs the apply box renders nothing, but the banner still shows in the same place.
+add_filter( 'render_block_djn/job-apply', function ( $html ) {
+	return $html . djn_render_ad( 'house' );
 } );
 
 // Blog posts: after paragraph 3 and before the last heading.

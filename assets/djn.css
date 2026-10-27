@@ -185,3 +185,14 @@
 /* Footer links readable on the dark footer */
 .ct-footer a { color: #fff; text-decoration: underline; }
 .ct-footer .ct-footer-copyright a:hover { color: #cfe0ff; }
+
+/* Top slot carries AdSense unless a banner is sold; reserve space to avoid layout shift. House banner sits below the apply box. */
+.djn-ad--top:not(.djn-ad--direct) { min-height: 280px; }
+.djn-ad--house { margin-block: 24px; }
+
+/* Closed-job chip and the "Recently closed" list on category pages. */
+.djn-chip--closed { background: #fff5f4; color: #5f1b14; }
+.djn-recent-closed { margin-top: 32px; }
+.djn-recent-closed__note { color: var(--djn-muted); font-size: 14px; margin: 0 0 12px; }
+.djn-recent-closed .djn-card { opacity: .85; }
+.djn-similar--employer { margin-bottom: 24px; }
