@@ -50,7 +50,10 @@ function djn_job_term( $post_id, $taxonomy ) {
 function djn_job_logo( $post_id, $size = 48 ) {
 	$alt = djn_job_company( $post_id );
 	if ( has_post_thumbnail( $post_id ) ) {
-		return get_the_post_thumbnail( $post_id, [ $size * 2, $size * 2 ], [ 'class' => 'djn-logo', 'alt' => $alt, 'width' => $size, 'height' => $size, 'loading' => 'lazy', 'sizes' => $size . 'px' ] );
+		$html = get_the_post_thumbnail( $post_id, [ $size * 2, $size * 2 ], [ 'class' => 'djn-logo', 'alt' => $alt, 'width' => $size, 'height' => $size, 'loading' => 'lazy', 'sizes' => $size . 'px' ] );
+		if ( $html ) {
+			return $html; // empty when the image file was deleted: fall through to the default logo
+		}
 	}
 	return sprintf( '<img class="djn-logo djn-logo--default" src="%s" alt="%s" width="%d" height="%d" loading="lazy">', esc_url( get_stylesheet_directory_uri() . '/assets/default-logo.svg' ), esc_attr( $alt ), $size, $size );
 }

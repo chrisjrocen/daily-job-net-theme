@@ -196,3 +196,5 @@
 .djn-recent-closed__note { color: var(--djn-muted); font-size: 14px; margin: 0 0 12px; }
 .djn-recent-closed .djn-card { opacity: .85; }
 .djn-similar--employer { margin-bottom: 24px; }
+/* Show the "Advertisement" label on the top slot when it carries AdSense (an older inline rule hides it for banners). */
+.djn-ad.djn-ad--top:not(.djn-ad--direct) > .djn-ad__label { display: block; }
